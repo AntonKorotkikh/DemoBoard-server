@@ -49,7 +49,7 @@ public class PersonController : ControllerBase
         if (!authorizationResult.Succeeded)
         {
             var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-            logger.LogInformation("GET api/Person/{id}): denied access attempt by account {UserId}", id, userId);
+            logger.LogInformation("GET api/Person/{id}: denied access attempt by account {UserId}", id, userId);
             return Forbid();
         }
         

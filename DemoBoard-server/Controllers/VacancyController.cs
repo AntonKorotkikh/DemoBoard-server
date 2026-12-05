@@ -96,7 +96,7 @@ public class VacancyController : ControllerBase
         if (!authorizationResult.Succeeded)
         {
             var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-            logger.LogInformation("PATCH api/Vacancy/{id}): denied access attempt by account {UserId}", id, userId);
+            logger.LogInformation("PATCH api/Vacancy/{id}: denied access attempt by account {UserId}", id, userId);
             return Forbid();
         }
 
@@ -167,7 +167,7 @@ public class VacancyController : ControllerBase
         if (!authorizationResult.Succeeded)
         {
             var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-            logger.LogInformation("DELETE api/Vacancy/{id}): denied access attempt by account {UserId}", id, userId);
+            logger.LogInformation("DELETE api/Vacancy/{id}: denied access attempt by account {UserId}", id, userId);
             return Forbid();
         }
             

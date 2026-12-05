@@ -84,7 +84,7 @@ public class VacancyController : ControllerBase
         catch (ItemNotFoundException<Vacancy>)
         {
             logger.LogWarning("PATCH api/Vacancy/{RouteId}: vacancy with this ID does not exist", id);
-            return BadRequest();
+            return NotFound();
         }
         catch (Exception e)
         {
@@ -155,7 +155,7 @@ public class VacancyController : ControllerBase
         catch (ItemNotFoundException<Vacancy>)
         {
             logger.LogWarning("DELETE api/Vacancy/{RouteId}: vacancy with this ID does not exist", id);
-            return BadRequest();
+            return NotFound();
         }
         catch (Exception e)
         {
